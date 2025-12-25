@@ -26,7 +26,9 @@ const App = () => {
       setRecipes(data.recipes);
     };
 
-    fetchData();
+    const timer = setTimeout(fetchData, 200);
+
+    return () => clearTimeout(timer);
   }, [search]);
 
   return (
